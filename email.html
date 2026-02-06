@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Email Validation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        input {
+            padding: 8px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+
+        .success {
+            color: green;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <h3>Email Validation</h3>
+    <input type="text" id="email" placeholder="Enter email">
+    <br><br>
+    <button onclick="validateEmail()">Check</button>
+    <p id="msg"></p>
+    <script>
+        function validateEmail() {
+            const email = document.getElementById("email").value.trim();
+
+            // simple & commonly used email regex
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+            if (email === "") {
+                showMsg("Email is required", "error");
+            }
+            else if (!emailPattern.test(email)) {
+                showMsg("Enter valid email address", "error");
+            }
+            else {
+                showMsg("Valid Email ", "success");
+            }
+        }
+        function showMsg(text, cls) {
+            const msg = document.getElementById("msg");
+            msg.textContent = text;
+            msg.className = cls;
+        }
+    </script>
+
+</body>
+
+</html>
